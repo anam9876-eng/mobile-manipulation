@@ -1,0 +1,8 @@
+prefix=/home/mk/catkin_ws/devel
+
+Name: manipulator_mobile_moveit_config
+Description: Description of manipulator_mobile_moveit_config
+Version: 0.3.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 

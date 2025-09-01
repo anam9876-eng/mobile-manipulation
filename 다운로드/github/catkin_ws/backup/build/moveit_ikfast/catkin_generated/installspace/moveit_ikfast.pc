@@ -1,0 +1,8 @@
+prefix=/home/mk/catkin_ws/install
+
+Name: moveit_ikfast
+Description: Description of moveit_ikfast
+Version: 3.1.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 

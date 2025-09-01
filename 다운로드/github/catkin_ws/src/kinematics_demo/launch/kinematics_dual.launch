@@ -1,0 +1,7 @@
+<launch>
+  <!-- 첫 번째 노드 실행 -->
+  <node pkg="kinematics_demo" type="mk_test" name="mk_test_node" output="screen"/>
+
+  <!-- 두 번째 노드 실행 -->
+  <node pkg="kinematics_demo" type="mk_low" name="mk_low_node" output="screen"/>
+</launch>

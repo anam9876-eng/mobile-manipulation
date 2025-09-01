@@ -1,0 +1,51 @@
+arm_controller:
+  type: effort_controllers/JointTrajectoryController
+  joints:
+    - joint1
+    - joint2
+    - joint3
+    - joint4
+    - joint5
+    - joint6
+  gains:
+    joint1:
+      p: 1000
+      d: 1
+      i: 1
+      i_clamp: 1
+    joint2:
+      p: 1000
+      d: 1
+      i: 1
+      i_clamp: 1
+    joint3:
+      p: 1000
+      d: 1
+      i: 1
+      i_clamp: 1
+    joint4:
+      p: 1000
+      d: 1
+      i: 1
+      i_clamp: 1
+    joint5:
+      p: 1000
+      d: 1
+      i: 1
+      i_clamp: 1
+    joint6:
+      p: 1000
+      d: 1
+      i: 1
+      i_clamp: 1
+
+
+diff_drive_controller:
+  type: "diff_drive_controller/DiffDriveController"
+  publish_rate: 50
+
+  left_wheel: joint_left_wheel
+  right_wheel: joint_right_wheel
+
+  wheel_separation: 0.2769
+  wheel_radius: 0.1085

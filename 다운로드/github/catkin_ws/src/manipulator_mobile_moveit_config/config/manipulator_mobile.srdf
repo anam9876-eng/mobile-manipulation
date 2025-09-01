@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--This does not replace URDF, and is not an extension of URDF.
+    This is a format for representing semantic information about the robot structure.
+    A URDF file must exist for this robot as well, where the joints and the links that are referenced are defined
+-->
+<robot name="manipulator_mobile">
+    <!--GROUPS: Representation of a set of joints and links. This can be useful for specifying DOF to plan for, defining arms, end effectors, etc-->
+    <!--LINKS: When a link is specified, the parent joint of that link (if it exists) is automatically included-->
+    <!--JOINTS: When a joint is specified, the child link of that joint (which will always exist) is automatically included-->
+    <!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included. This means that joints along the chain and the parent joint of the base link are included in the group-->
+    <!--SUBGROUPS: Groups can also be formed by referencing to already defined group names-->
+    <group name="arm">
+        <link name="manipulator_base_link_1"/>
+        <link name="link1_1"/>
+        <link name="link2_1"/>
+        <link name="link3_1"/>
+        <link name="link4_1"/>
+        <link name="link5_1"/>
+        <link name="link6_1"/>
+        <link name="end_effector_1"/>
+        <joint name="fixed_mobile_manipulator"/>
+        <joint name="joint1"/>
+        <joint name="joint2"/>
+        <joint name="joint3"/>
+        <joint name="joint4"/>
+        <joint name="joint5"/>
+        <joint name="joint6"/>
+    </group>
+    <!--GROUP STATES: Purpose: Define a named state for a particular group, in terms of joint values. This is useful to define states like 'folded arms'-->
+    <group_state name="zero" group="arm">
+        <joint name="joint1" value="0"/>
+        <joint name="joint2" value="0"/>
+        <joint name="joint3" value="0"/>
+        <joint name="joint4" value="0"/>
+        <joint name="joint5" value="0"/>
+        <joint name="joint6" value="0"/>
+    </group_state>
+    <group_state name="zero2" group="arm">
+        <joint name="joint1" value="1.57"/>
+        <joint name="joint2" value="-1.11"/>
+        <joint name="joint3" value="-2.2"/>
+        <joint name="joint4" value="-1.1"/>
+        <joint name="joint5" value="-1.57"/>
+        <joint name="joint6" value="0"/>
+    </group_state>
+    <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
+    <disable_collisions link1="D435i_manipulator_1" link2="camara_braket_v1_1" reason="Adjacent"/>
+    <disable_collisions link1="D435i_manipulator_1" link2="end_effector_1" reason="Never"/>
+    <disable_collisions link1="D435i_manipulator_1" link2="left_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="D435i_manipulator_1" link2="link3_1" reason="Never"/>
+    <disable_collisions link1="D435i_manipulator_1" link2="link4_1" reason="Never"/>
+    <disable_collisions link1="D435i_manipulator_1" link2="link5_1" reason="Never"/>
+    <disable_collisions link1="D435i_manipulator_1" link2="link6_1" reason="Never"/>
+    <disable_collisions link1="D435i_manipulator_1" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="D435i_manipulator_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="D435i_manipulator_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="D435i_manipulator_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="base_link" link2="camera_link_1" reason="Never"/>
+    <disable_collisions link1="base_link" link2="imu_link_1" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="left_bracket_1" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="left_motor_1" reason="Never"/>
+    <disable_collisions link1="base_link" link2="left_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="base_link" link2="left_wheel_1" reason="Never"/>
+    <disable_collisions link1="base_link" link2="lidar_link_1" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="link1_1" reason="Never"/>
+    <disable_collisions link1="base_link" link2="lpassive_bracket_1" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="base_link" link2="manipulator_base_link_1" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="mobile_camera_bracket_1" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="right_bracket_1" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="base_link" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="base_link" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="base_link" link2="rpassive_bracket_1" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="camara_braket_v1_1" link2="end_effector_1" reason="Never"/>
+    <disable_collisions link1="camara_braket_v1_1" link2="left_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="camara_braket_v1_1" link2="link1_1" reason="Never"/>
+    <disable_collisions link1="camara_braket_v1_1" link2="link3_1" reason="Never"/>
+    <disable_collisions link1="camara_braket_v1_1" link2="link4_1" reason="Never"/>
+    <disable_collisions link1="camara_braket_v1_1" link2="link5_1" reason="Adjacent"/>
+    <disable_collisions link1="camara_braket_v1_1" link2="link6_1" reason="Never"/>
+    <disable_collisions link1="camara_braket_v1_1" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="camara_braket_v1_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="camara_braket_v1_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="camara_braket_v1_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="imu_link_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="left_bracket_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="left_motor_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="left_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="left_wheel_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="lidar_link_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="link1_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="lpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="manipulator_base_link_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="mobile_camera_bracket_1" reason="Adjacent"/>
+    <disable_collisions link1="camera_link_1" link2="right_bracket_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="camera_link_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="end_effector_1" link2="left_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="end_effector_1" link2="link4_1" reason="Never"/>
+    <disable_collisions link1="end_effector_1" link2="link5_1" reason="Never"/>
+    <disable_collisions link1="end_effector_1" link2="link6_1" reason="Adjacent"/>
+    <disable_collisions link1="end_effector_1" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="end_effector_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="end_effector_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="left_bracket_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="left_motor_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="left_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="left_wheel_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="lidar_link_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="link1_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="link2_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="lpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="manipulator_base_link_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="mobile_camera_bracket_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="right_bracket_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="imu_link_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="left_bracket_1" link2="left_motor_1" reason="Adjacent"/>
+    <disable_collisions link1="left_bracket_1" link2="left_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="left_bracket_1" link2="left_wheel_1" reason="Never"/>
+    <disable_collisions link1="left_bracket_1" link2="lidar_link_1" reason="Never"/>
+    <disable_collisions link1="left_bracket_1" link2="link1_1" reason="Never"/>
+    <disable_collisions link1="left_bracket_1" link2="link2_1" reason="Never"/>
+    <disable_collisions link1="left_bracket_1" link2="lpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_bracket_1" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="left_bracket_1" link2="manipulator_base_link_1" reason="Never"/>
+    <disable_collisions link1="left_bracket_1" link2="mobile_camera_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_bracket_1" link2="right_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_bracket_1" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="left_bracket_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="left_bracket_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="left_bracket_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_bracket_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="left_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="left_wheel_1" reason="Adjacent"/>
+    <disable_collisions link1="left_motor_1" link2="lidar_link_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="link1_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="link2_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="link3_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="link4_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="lpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="manipulator_base_link_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="mobile_camera_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="right_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_motor_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="left_wheel_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="lidar_link_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="link1_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="link2_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="link3_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="link4_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="link5_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="link6_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="lpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="lpassive_connect_1" reason="Adjacent"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="manipulator_base_link_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="mobile_camera_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="right_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_passive_wheel_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="left_wheel_1" link2="lidar_link_1" reason="Never"/>
+    <disable_collisions link1="left_wheel_1" link2="link1_1" reason="Never"/>
+    <disable_collisions link1="left_wheel_1" link2="link2_1" reason="Never"/>
+    <disable_collisions link1="left_wheel_1" link2="link3_1" reason="Never"/>
+    <disable_collisions link1="left_wheel_1" link2="link4_1" reason="Never"/>
+    <disable_collisions link1="left_wheel_1" link2="lpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_wheel_1" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="left_wheel_1" link2="manipulator_base_link_1" reason="Never"/>
+    <disable_collisions link1="left_wheel_1" link2="mobile_camera_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_wheel_1" link2="right_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_wheel_1" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="left_wheel_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="left_wheel_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="left_wheel_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="left_wheel_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="lidar_link_1" link2="link1_1" reason="Never"/>
+    <disable_collisions link1="lidar_link_1" link2="lpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="lidar_link_1" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="lidar_link_1" link2="manipulator_base_link_1" reason="Never"/>
+    <disable_collisions link1="lidar_link_1" link2="mobile_camera_bracket_1" reason="Never"/>
+    <disable_collisions link1="lidar_link_1" link2="right_bracket_1" reason="Never"/>
+    <disable_collisions link1="lidar_link_1" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="lidar_link_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="lidar_link_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="lidar_link_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="lidar_link_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="link1_1" link2="link2_1" reason="Adjacent"/>
+    <disable_collisions link1="link1_1" link2="lpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="link1_1" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="link1_1" link2="manipulator_base_link_1" reason="Adjacent"/>
+    <disable_collisions link1="link1_1" link2="mobile_camera_bracket_1" reason="Never"/>
+    <disable_collisions link1="link1_1" link2="right_bracket_1" reason="Never"/>
+    <disable_collisions link1="link1_1" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="link1_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="link1_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="link1_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="link1_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="link2_1" link2="link3_1" reason="Adjacent"/>
+    <disable_collisions link1="link2_1" link2="lpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="link2_1" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="link2_1" link2="right_bracket_1" reason="Never"/>
+    <disable_collisions link1="link2_1" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="link2_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="link2_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="link2_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="link2_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="link3_1" link2="link4_1" reason="Adjacent"/>
+    <disable_collisions link1="link3_1" link2="link5_1" reason="Never"/>
+    <disable_collisions link1="link3_1" link2="link6_1" reason="Never"/>
+    <disable_collisions link1="link3_1" link2="lpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="link3_1" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="link3_1" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="link3_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="link3_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="link3_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="link3_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="link4_1" link2="link5_1" reason="Adjacent"/>
+    <disable_collisions link1="link4_1" link2="link6_1" reason="Never"/>
+    <disable_collisions link1="link4_1" link2="lpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="link4_1" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="link4_1" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="link4_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="link4_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="link4_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="link4_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="link5_1" link2="link6_1" reason="Adjacent"/>
+    <disable_collisions link1="link5_1" link2="lpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="link5_1" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="link5_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="link5_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="link5_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="link6_1" link2="lpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="link6_1" link2="lpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="link6_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="link6_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="link6_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="lpassive_bracket_1" link2="lpassive_connect_1" reason="Adjacent"/>
+    <disable_collisions link1="lpassive_bracket_1" link2="manipulator_base_link_1" reason="Never"/>
+    <disable_collisions link1="lpassive_bracket_1" link2="mobile_camera_bracket_1" reason="Never"/>
+    <disable_collisions link1="lpassive_bracket_1" link2="right_bracket_1" reason="Never"/>
+    <disable_collisions link1="lpassive_bracket_1" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="lpassive_bracket_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="lpassive_bracket_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="lpassive_bracket_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="lpassive_bracket_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="lpassive_connect_1" link2="manipulator_base_link_1" reason="Never"/>
+    <disable_collisions link1="lpassive_connect_1" link2="mobile_camera_bracket_1" reason="Never"/>
+    <disable_collisions link1="lpassive_connect_1" link2="right_bracket_1" reason="Never"/>
+    <disable_collisions link1="lpassive_connect_1" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="lpassive_connect_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="lpassive_connect_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="lpassive_connect_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="lpassive_connect_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="manipulator_base_link_1" link2="mobile_camera_bracket_1" reason="Never"/>
+    <disable_collisions link1="manipulator_base_link_1" link2="right_bracket_1" reason="Never"/>
+    <disable_collisions link1="manipulator_base_link_1" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="manipulator_base_link_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="manipulator_base_link_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="manipulator_base_link_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="manipulator_base_link_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="mobile_camera_bracket_1" link2="right_bracket_1" reason="Never"/>
+    <disable_collisions link1="mobile_camera_bracket_1" link2="right_motor_1" reason="Never"/>
+    <disable_collisions link1="mobile_camera_bracket_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="mobile_camera_bracket_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="mobile_camera_bracket_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="mobile_camera_bracket_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="right_bracket_1" link2="right_motor_1" reason="Adjacent"/>
+    <disable_collisions link1="right_bracket_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="right_bracket_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="right_bracket_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="right_bracket_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="right_motor_1" link2="right_passive_wheel_1" reason="Never"/>
+    <disable_collisions link1="right_motor_1" link2="right_wheel_1" reason="Adjacent"/>
+    <disable_collisions link1="right_motor_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="right_motor_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="right_passive_wheel_1" link2="right_wheel_1" reason="Never"/>
+    <disable_collisions link1="right_passive_wheel_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="right_passive_wheel_1" link2="rpassive_connect_1" reason="Adjacent"/>
+    <disable_collisions link1="right_wheel_1" link2="rpassive_bracket_1" reason="Never"/>
+    <disable_collisions link1="right_wheel_1" link2="rpassive_connect_1" reason="Never"/>
+    <disable_collisions link1="rpassive_bracket_1" link2="rpassive_connect_1" reason="Adjacent"/>
+</robot>

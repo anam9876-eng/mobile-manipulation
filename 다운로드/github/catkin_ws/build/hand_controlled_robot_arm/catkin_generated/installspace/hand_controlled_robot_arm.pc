@@ -1,0 +1,8 @@
+prefix=/home/minwoo/catkin_ws/install
+
+Name: hand_controlled_robot_arm
+Description: Description of hand_controlled_robot_arm
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 
