@@ -1,0 +1,4 @@
+<launch>
+  <node pkg="serial_commander" type="keyboard_to_serial.py" name="keyboard_to_serial" output="screen"/>
+  <node pkg="serial_commander" type="keyboard_input_node.py" name="keyboard_input_node" output="screen"/>
+</launch>

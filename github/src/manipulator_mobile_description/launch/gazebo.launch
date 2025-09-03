@@ -1,0 +1,33 @@
+<launch>
+  <!-- 인자 설정 -->
+  <arg name="model" default="$(find manipulator_mobile_description)/urdf/manipulator_mobile.xacro"/>
+  <arg name="gui" default="true"/>
+  <arg name="rvizconfig" default="$(find manipulator_mobile_description)/launch/urdf.rviz"/>
+
+  <!-- URDF 로딩 -->
+  <param name="robot_description" command="$(find xacro)/xacro $(arg model)"/>
+
+  <!-- Gazebo 환경 실행 -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="paused" value="true"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+  </include>
+
+  <!-- Gazebo에 로봇 모델 스폰 -->
+  <node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model"
+        args="-param robot_description -urdf -model manipulator_mobile"
+        output="screen"/>
+
+  <!-- Joint State GUI (선택사항) -->
+  <param name="use_gui" value="$(arg gui)"/>
+  <node name="joint_state_publisher_gui" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" if="$(arg gui)" />
+
+  <!-- Robot State Publisher -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen"/>
+
+  <!-- RViz 실행 -->
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rvizconfig)" required="true"/>
+</launch>

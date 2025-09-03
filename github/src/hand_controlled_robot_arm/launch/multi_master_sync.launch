@@ -1,0 +1,14 @@
+<launch>
+  <!-- master_discovery 실행 -->
+  <node pkg="fkie_master_discovery" type="master_discovery" name="master_discovery" output="screen" />
+
+  <!-- sync_topics 파라미터 설정 (올바른 YAML 리스트 문자열로) -->
+  <rosparam param="/master_sync/sync_topics">
+    - /camera/color/image_raw/compressed
+    - /camera/aligned_depth_to_color/image_raw
+    - /camera/color/camera_info
+  </rosparam>
+
+  <!-- master_sync 실행 -->
+  <node pkg="fkie_master_sync" type="master_sync" name="master_sync" output="screen" />
+</launch>

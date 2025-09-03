@@ -1,0 +1,33 @@
+digraph G {
+"mobile_camera_bracket_1" -> "D435i_mobile_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 100.601 sec old)\nBuffer length: 0.000 sec\n"];
+"base_link" -> "mobile_camera_bracket_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 100.601 sec old)\nBuffer length: 0.000 sec\n"];
+"camara_braket_v1_1" -> "D435i_manipulator_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 100.601 sec old)\nBuffer length: 0.000 sec\n"];
+"link5_1" -> "camara_braket_v1_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 100.601 sec old)\nBuffer length: 0.000 sec\n"];
+"base_link" -> "imu_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 100.601 sec old)\nBuffer length: 0.000 sec\n"];
+"world" -> "base_link"[label="Broadcaster: /virtual_joint_broadcaster_0\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 100.601 sec old)\nBuffer length: 0.000 sec\n"];
+"left_bracket_1" -> "left_motor_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 100.601 sec old)\nBuffer length: 0.000 sec\n"];
+"base_link" -> "left_bracket_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 100.601 sec old)\nBuffer length: 0.000 sec\n"];
+"link4_1" -> "link5_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.794 Hz\nMost recent transform: 100.581 ( 0.020 sec old)\nBuffer length: 1.260 sec\n"];
+"link6_1" -> "end_effector_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 100.601 sec old)\nBuffer length: 0.000 sec\n"];
+"link5_1" -> "link6_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.794 Hz\nMost recent transform: 100.581 ( 0.020 sec old)\nBuffer length: 1.260 sec\n"];
+"base_link" -> "lpassive_bracket_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 100.601 sec old)\nBuffer length: 0.000 sec\n"];
+"base_link" -> "right_bracket_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 100.601 sec old)\nBuffer length: 0.000 sec\n"];
+"right_bracket_1" -> "right_motor_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 100.601 sec old)\nBuffer length: 0.000 sec\n"];
+"base_link" -> "rpassive_bracket_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 100.601 sec old)\nBuffer length: 0.000 sec\n"];
+"base_link" -> "manipulator_base_link_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 10000.000 Hz\nMost recent transform: 0.000 ( 100.601 sec old)\nBuffer length: 0.000 sec\n"];
+"manipulator_base_link_1" -> "link1_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.794 Hz\nMost recent transform: 100.581 ( 0.020 sec old)\nBuffer length: 1.260 sec\n"];
+"link1_1" -> "link2_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.794 Hz\nMost recent transform: 100.581 ( 0.020 sec old)\nBuffer length: 1.260 sec\n"];
+"link2_1" -> "link3_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.794 Hz\nMost recent transform: 100.581 ( 0.020 sec old)\nBuffer length: 1.260 sec\n"];
+"link3_1" -> "link4_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.794 Hz\nMost recent transform: 100.581 ( 0.020 sec old)\nBuffer length: 1.260 sec\n"];
+"lpassive_bracket_1" -> "lpassive_connect_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.794 Hz\nMost recent transform: 100.581 ( 0.020 sec old)\nBuffer length: 1.260 sec\n"];
+"lpassive_connect_1" -> "left_passive_wheel_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.794 Hz\nMost recent transform: 100.581 ( 0.020 sec old)\nBuffer length: 1.260 sec\n"];
+"left_motor_1" -> "left_wheel_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.794 Hz\nMost recent transform: 100.581 ( 0.020 sec old)\nBuffer length: 1.260 sec\n"];
+"base_link" -> "lidar_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.794 Hz\nMost recent transform: 100.581 ( 0.020 sec old)\nBuffer length: 1.260 sec\n"];
+"rpassive_bracket_1" -> "rpassive_connect_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.794 Hz\nMost recent transform: 100.581 ( 0.020 sec old)\nBuffer length: 1.260 sec\n"];
+"rpassive_connect_1" -> "right_passive_wheel_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.794 Hz\nMost recent transform: 100.581 ( 0.020 sec old)\nBuffer length: 1.260 sec\n"];
+"right_motor_1" -> "right_wheel_1"[label="Broadcaster: /robot_state_publisher\nAverage rate: 50.794 Hz\nMost recent transform: 100.581 ( 0.020 sec old)\nBuffer length: 1.260 sec\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 100.601"[ shape=plaintext ] ;
+ }->"world";
+}

@@ -1,0 +1,48 @@
+Performing C SOURCE FILE Test CMAKE_HAVE_LIBC_PTHREAD failed with the following output:
+Change Dir: /home/minwoo/catkin_ws/build_isolated/dynamixel_sdk/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/ninja cmTC_635eb && [1/2] Building C object CMakeFiles/cmTC_635eb.dir/src.c.o
+[2/2] Linking C executable cmTC_635eb
+FAILED: cmTC_635eb 
+: && /usr/bin/cc -DCMAKE_HAVE_LIBC_PTHREAD  -rdynamic CMakeFiles/cmTC_635eb.dir/src.c.o  -o cmTC_635eb   && :
+/usr/bin/ld: CMakeFiles/cmTC_635eb.dir/src.c.o: in function `main':
+src.c:(.text+0x46): undefined reference to `pthread_create'
+/usr/bin/ld: src.c:(.text+0x52): undefined reference to `pthread_detach'
+/usr/bin/ld: src.c:(.text+0x63): undefined reference to `pthread_join'
+collect2: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+#include <pthread.h>
+
+void* test_func(void* data)
+{
+  return data;
+}
+
+int main(void)
+{
+  pthread_t thread;
+  pthread_create(&thread, NULL, test_func, NULL);
+  pthread_detach(thread);
+  pthread_join(thread, NULL);
+  pthread_atfork(NULL, NULL, NULL);
+  pthread_exit(NULL);
+
+  return 0;
+}
+
+Determining if the function pthread_create exists in the pthreads failed with the following output:
+Change Dir: /home/minwoo/catkin_ws/build_isolated/dynamixel_sdk/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/ninja cmTC_b31ca && [1/2] Building C object CMakeFiles/cmTC_b31ca.dir/CheckFunctionExists.c.o
+[2/2] Linking C executable cmTC_b31ca
+FAILED: cmTC_b31ca 
+: && /usr/bin/cc -DCHECK_FUNCTION_EXISTS=pthread_create  -rdynamic CMakeFiles/cmTC_b31ca.dir/CheckFunctionExists.c.o  -o cmTC_b31ca  -lpthreads && :
+/usr/bin/ld: cannot find -lpthreads
+collect2: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.
+
+
+

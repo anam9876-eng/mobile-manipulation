@@ -1,0 +1,11 @@
+moveit_setup_assistant_config:
+  URDF:
+    package: manipulator_mobile_description
+    relative_path: urdf/manipulator_mobile.xacro
+    xacro_args: ""
+  SRDF:
+    relative_path: config/manipulator_mobile.srdf
+  CONFIG:
+    author_name: mk
+    author_email: minkwon157@naver.com
+    generated_timestamp: 1751621634

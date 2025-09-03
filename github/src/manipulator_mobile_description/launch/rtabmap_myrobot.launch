@@ -1,0 +1,29 @@
+<launch>
+  <!-- RTAB-Map core node -->
+  <node pkg="rtabmap_slam" type="rtabmap" name="rtabmap" output="screen">
+    <param name="frame_id" value="base_link"/>
+    <param name="subscribe_rgb" value="true"/>
+    <param name="subscribe_depth" value="true"/>
+    <param name="subscribe_scan" value="true"/>
+    <param name="subscribe_imu" value="true"/>
+    <remap from="rgb/image" to="/camera/color/image_raw"/>
+    <remap from="depth/image" to="/camera/depth/image_rect_raw"/>
+    <remap from="rgb/camera_info" to="/camera/color/camera_info"/>
+    <remap from="scan" to="/scan"/>
+    <remap from="imu" to="/imu/data"/>
+  </node>
+
+  <!-- RTAB-Map visualization node -->
+  <node pkg="rtabmap_viz" type="rtabmap_viz" name="rtabmapviz" output="screen">
+    <param name="frame_id" value="base_link"/>
+    <param name="subscribe_rgb" value="true"/>
+    <param name="subscribe_depth" value="true"/>
+    <param name="subscribe_scan" value="true"/>
+    <param name="subscribe_imu" value="true"/>
+    <remap from="rgb/image" to="/camera/color/image_raw"/>
+    <remap from="depth/image" to="/camera/depth/image_rect_raw"/>
+    <remap from="rgb/camera_info" to="/camera/color/camera_info"/>
+    <remap from="scan" to="/scan"/>
+    <remap from="imu" to="/imu/data"/>
+  </node>
+</launch>

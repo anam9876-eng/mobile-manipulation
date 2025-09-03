@@ -1,0 +1,32 @@
+  <launch>
+    <!-- ====================================================== -->
+    <!-- Jetson Nano 전용 Launch 파일                           -->
+    <!-- LiDAR + Encoder + IMU 기반 Odometry 퍼블리시           -->
+    <!-- ====================================================== -->
+
+
+
+    <!-- 2) SerialCommander: STM32 시리얼 → /encoder_left, /encoder_right -->
+    <!-- <node pkg="serial_commander"
+          type="keyboard_to_serial.py"
+          name="serial_commander"
+          output="screen" /> -->
+
+    <!-- 3) IMU 노드 실행 (TF broadcaster 포함) -->
+    <!-- <node pkg="mpu6050"
+          type="mpu9250_ypr_node.py"
+          name="mpu9250_node"
+          output="screen" /> -->
+
+    <!-- 4) OdometryPublisher 노드 실행 -->
+    <!-- encoder + imu → /odom + TF (odom → base_link) -->
+    <node pkg="odom"
+          type="odom_publisher.py"
+          name="odom_publisher"
+          output="screen">
+      <param name="wheel_radius" value="0.10" />    <!-- 바퀴 반경 (m) -->
+      <param name="encoder_cpr"  value="3588" />    <!-- 엔코더 카운트/rev -->
+      <param name="wheel_base"   value="0.46" />    <!-- 바퀴 간 거리 (m) -->
+      <param name="update_rate"  value="20.0" />    <!-- 오도메트리 갱신 주기 (Hz) -->
+    </node>
+  </launch>

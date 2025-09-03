@@ -1,0 +1,223 @@
+<?xml version="1.0" ?>
+<robot name="slamrobot2" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find slamrobot2_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find slamrobot2_description)/urdf/slamrobot2.trans" />
+<xacro:include filename="$(find slamrobot2_description)/urdf/slamrobot2.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="-0.1500031225634025 8.466507520468068e-11 0.35834470821781284" rpy="0 0 0"/>
+    <mass value="6.813415157149056"/>
+    <inertia ixx="0.422843" iyy="0.460191" izz="0.324556" ixy="-0.0" iyz="0.0" ixz="-0.125413"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="left_wheel_1">
+  <inertial>
+    <origin xyz="8.839602383403644e-10 0.03732739540379251 -1.9643959375814646e-08" rpy="0 0 0"/>
+    <mass value="0.5705812642226888"/>
+    <inertia ixx="0.000692" iyy="0.00109" izz="0.000692" ixy="0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.38 -0.2 -0.0625" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.38 -0.2 -0.0625" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="right_wheel_1">
+  <inertial>
+    <origin xyz="7.2995801070341315e-09 -0.03732739382494504 1.073511168847574e-09" rpy="0 0 0"/>
+    <mass value="0.5705807884743144"/>
+    <inertia ixx="0.000692" iyy="0.00109" izz="0.000692" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.38 0.2 -0.0625" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/right_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.38 0.2 -0.0625" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/right_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="lidar_1">
+  <inertial>
+    <origin xyz="-2.0961010704922954e-15 3.453805659014479e-16 0.012499999999999956" rpy="0 0 0"/>
+    <mass value="0.19181308105757844"/>
+    <inertia ixx="0.00012" iyy="0.00012" izz="0.000221" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0 -0.0 -0.67" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/lidar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0 -0.0 -0.67" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/lidar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="right_caster_1">
+  <inertial>
+    <origin xyz="-0.029398019985809848 3.3029134982598407e-15 -0.02681254241006381" rpy="0 0 0"/>
+    <mass value="0.7143402353896137"/>
+    <inertia ixx="0.000741" iyy="0.000967" izz="0.001054" ixy="0.0" iyz="0.0" ixz="-0.000112"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.055 0.175 -0.1" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/right_caster_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.055 0.175 -0.1" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/right_caster_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="left_caster_1">
+  <inertial>
+    <origin xyz="-0.02939801998580974 -3.3306690738754696e-15 -0.02681254241006381" rpy="0 0 0"/>
+    <mass value="0.7143402353896132"/>
+    <inertia ixx="0.000741" iyy="0.000967" izz="0.001054" ixy="0.0" iyz="-0.0" ixz="-0.000112"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.055 -0.175 -0.1" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/left_caster_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.055 -0.175 -0.1" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/left_caster_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="rc_wheel_1">
+  <inertial>
+    <origin xyz="3.517321900403658e-10 0.030000001573165624 -2.457125919397285e-09" rpy="0 0 0"/>
+    <mass value="0.17789429422513645"/>
+    <inertia ixx="9.3e-05" iyy="0.000137" izz="9.3e-05" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0 0.205 -0.04" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/rc_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0 0.205 -0.04" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/rc_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="lc_wheel_1">
+  <inertial>
+    <origin xyz="3.5173503221130886e-10 -0.029999998426836094 -2.4571244275350956e-09" rpy="0 0 0"/>
+    <mass value="0.177894294225144"/>
+    <inertia ixx="9.3e-05" iyy="0.000137" izz="9.3e-05" ixy="-0.0" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0 -0.205 -0.04" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/lc_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0 -0.205 -0.04" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://slamrobot2_description/meshes/lc_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="left_rev" type="continuous">
+  <origin xyz="-0.38 0.2 0.0625" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="left_wheel_1"/>
+  <axis xyz="0.0 1.0 -0.0"/>
+</joint>
+
+<joint name="right_rev" type="continuous">
+  <origin xyz="-0.38 -0.2 0.0625" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="right_wheel_1"/>
+  <axis xyz="-0.0 1.0 0.0"/>
+</joint>
+
+<joint name="lidar_rigid" type="fixed">
+  <origin xyz="0.0 0.0 0.67" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="lidar_1"/>
+</joint>
+
+<joint name="right_caster_rev" type="continuous">
+  <origin xyz="0.055 -0.175 0.1" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="right_caster_1"/>
+  <axis xyz="0.0 0.0 -1.0"/>
+</joint>
+
+<joint name="left_caster_rev" type="continuous">
+  <origin xyz="0.055 0.175 0.1" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="left_caster_1"/>
+  <axis xyz="-0.0 -0.0 -1.0"/>
+</joint>
+
+<joint name="rc_wheel_rev" type="continuous">
+  <origin xyz="-0.055 -0.03 -0.06" rpy="0 0 0"/>
+  <parent link="right_caster_1"/>
+  <child link="rc_wheel_1"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+<joint name="lc_wheel_rev" type="continuous">
+  <origin xyz="-0.055 0.03 -0.06" rpy="0 0 0"/>
+  <parent link="left_caster_1"/>
+  <child link="lc_wheel_1"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+</robot>

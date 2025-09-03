@@ -1,0 +1,70 @@
+<?xml version="1.0" ?>
+<robot name="slamrobot2" xmlns:xacro="http://www.ros.org/wiki/xacro" >
+
+<transmission name="left_rev_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="left_rev">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="left_rev_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="right_rev_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="right_rev">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="right_rev_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="right_caster_rev_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="right_caster_rev">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="right_caster_rev_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="left_caster_rev_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="left_caster_rev">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="left_caster_rev_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="rc_wheel_rev_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="rc_wheel_rev">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="rc_wheel_rev_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="lc_wheel_rev_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="lc_wheel_rev">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="lc_wheel_rev_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+</robot>

@@ -1,0 +1,8 @@
+prefix=/home/mk/catkin_ws/install
+
+Name: manipulator_mobile_navigation
+Description: Description of manipulator_mobile_navigation
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 
